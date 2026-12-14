@@ -1,13 +1,17 @@
 # Import the libraries
+import os
+
+# Use legacy Keras 2 (tf-keras) so ImageDataGenerator and JSON + HDF5 saving keep working with TensorFlow >= 2.16
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
 import tensorflow as tf
-from keras.preprocessing.image import ImageDataGenerator
-from keras.layers import Dense
-from keras.models import Model
-from keras.optimizers import Adam
-from keras.models import save_model
+from tf_keras.preprocessing.image import ImageDataGenerator
+from tf_keras.layers import Dense
+from tf_keras.models import Model
+from tf_keras.optimizers import Adam
+from tf_keras.models import save_model
 from sklearn.metrics import confusion_matrix
 
-import os
 import random
 import shutil
 import json

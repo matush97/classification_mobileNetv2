@@ -1,15 +1,20 @@
 # Importing the libraries
+import os
+
+# Use legacy Keras 2 (tf-keras) so the model saved as JSON + HDF5 can be loaded with TensorFlow >= 2.16
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
 import numpy as np
 import cv2
 import tensorflow as tf
-import keras.utils as image
+import tf_keras.utils as image
 
 from function import custom_decode_prediction
 
 # constants
 model_name = "mobileNet_steering_wheel_6_v2"
 class_model_name = "class_index_steering_wheel_6_v2"
-img_path = 'dataset/image3.jpg'
+img_path = 'test_dataset/image3.jpg'
 
 # Scanning of the saved model
 with open('train_result/' + model_name + '.json', 'r') as json_file:
